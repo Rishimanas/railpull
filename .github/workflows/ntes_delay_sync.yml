@@ -2,9 +2,8 @@
 
 on:
   schedule:
-    # Har 10 minute mein automatic run hoga (24/7, laptop band hone par bhi)
-    - cron: '*/10 * * * *'
-  workflow_dispatch: # Manually kabhi bhi run karne ke liye button
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
 
 jobs:
   sync:
@@ -23,4 +22,6 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests; fi
 
       - name: Run NTES delay sweep & push to Render
+        env:
+          BULK_PUSH_SECRET: ${{ secrets.BULK_PUSH_SECRET }}
         run: python sync_delays_once.py

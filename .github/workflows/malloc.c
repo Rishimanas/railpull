@@ -1,0 +1,15 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *p = malloc(sizeof(int));
+
+    *p = 10;
+
+    free(p);
+
+    p = NULL;
+
+    return 0;
+}
