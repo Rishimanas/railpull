@@ -80,7 +80,7 @@ def sweep(client, codes, hours):
             r = None  # stale/invalid code or empty window — skip, no penalty
         except Exception as e:
             log(f"  {code}: {type(e).__name__} — backing off")
-            time.sleep(4)
+            time.sleep(1)
             r = None
         calls += 1
         time.sleep(PAUSE + random.uniform(0, 0.3))
@@ -125,7 +125,7 @@ def main():
     seed = json.loads(SEED.read_text(encoding="utf-8"))
     codes = [s["code"] for s in seed[: args.stations]]
     client = NTESClient()
-    client.session.request = functools.partial(client.session.request, timeout=(10, 30))
+    client.session.request = functools.partial(client.session.request, timeout=(5, 8))
     log(f"poller: {len(codes)} stations, window +/-{args.hours}h, loop={args.loop}")
 
     while True:
