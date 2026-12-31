@@ -8,6 +8,7 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -25,3 +26,4 @@ jobs:
         env:
           BULK_PUSH_SECRET: ${{ secrets.BULK_PUSH_SECRET }}
         run: python sync_delays_once.py
+
